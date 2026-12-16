@@ -57,13 +57,18 @@
         <article><span>À vérifier</span><strong id="metric-review">0</strong><small>entrées RSS/Atom non validées</small></article>
         <article><span>Validées humainement</span><strong id="metric-verified">0</strong><small>aucune validation automatique</small></article>
       </div>
+      <div id="category-summary" class="category-summary" aria-label="Répartition par rubrique"></div>
 
       <section id="empty-panel" class="panel empty-panel">
         <h3>Aucune entrée collectée pour cette période</h3>
         <p id="empty-message">La prochaine exécution de la collecte renseignera cette synthèse si des flux publics fournissent des publications dans la période.</p>
         <p>Une entrée de flux est un signal à examiner, pas une confirmation de ses affirmations ni de son applicabilité à CONEXIO Telecom.</p>
       </section>
-      <section id="summary-items" class="summary-items" hidden><h3>Publications collectées — à vérifier</h3><div id="summary-items-list" class="item-list"></div></section>
+      <section id="summary-items" class="summary-items" hidden>
+        <div class="section-heading compact-heading"><h3>Dernières publications détectées</h3><span class="muted">Signaux automatiques · vérification humaine requise</span></div>
+        <div id="summary-items-list" class="item-list"></div>
+        <button id="browse-all" class="button browse-button" type="button">Parcourir toutes les entrées</button>
+      </section>
 
       <div class="two-columns">
         <section class="panel">
@@ -99,14 +104,15 @@
       </div>
       <div class="filters">
         <label class="search"><span>Rechercher</span><input id="search-input" type="search" placeholder="Mot-clé, source, dispositif…"></label>
-        <label>Confiance
-          <select id="confidence-filter"><option value="">Toutes</option><option value="high">8–10</option><option value="medium">6–7</option><option value="low">0–5</option></select>
+        <label>Statut
+          <select id="assessment-filter"><option value="">Tous les statuts</option><option value="review">À vérifier</option><option value="verified">Validées</option></select>
         </label>
         <label>Tri
           <select id="sort-filter"><option value="date">Date</option><option value="reliability">Fiabilité</option><option value="impact">Impact</option></select>
         </label>
       </div>
       <div id="feed-items" class="item-list"></div>
+      <div class="pagination"><span id="pagination-label" class="muted"></span><button id="show-more" class="button" type="button" hidden>Charger plus</button></div>
     </section>
 
     <section id="sources-view" class="view" hidden>

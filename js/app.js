@@ -11,6 +11,9 @@ const SECTION_LABELS = {
 
 let items = [];
 let sources = [];
+let sourceChecks = [];
+let visibleCount = 12;
+let currentCategory = "";
 
 const dataPromise = Promise.all([
   fetch("./data/informations.json", { cache: "no-store" }).then((response) => response.ok ? response.json() : Promise.reject(new Error("Données indisponibles"))),
@@ -21,18 +24,37 @@ const dataPromise = Promise.all([
 });
 
 document.querySelectorAll(".tab").forEach((tab) => tab.addEventListener("click", () => selectView(tab.dataset.view)));
-document.querySelector("#search-input").addEventListener("input", renderFeed);
-document.querySelector("#confidence-filter").addEventListener("change", renderFeed);
-document.querySelector("#sort-filter").addEventListener("change", renderFeed);
 document.querySelector("#export-button").addEventListener("click", exportCsv);
+document.querySelector("#show-more").addEventListener("click", () => {
+  visibleCount += 12;
+  renderFeed();
+});
+document.querySelector("#browse-all").addEventListener("click", () => {
+  selectView(items[0]?.category || "regulation");
+});
+document.querySelector("#search-input").addEventListener("input", () => {
+  visibleCount = 12;
+  renderFeed();
+});
+document.querySelector("#assessment-filter").addEventListener("change", () => {
+  visibleCount = 12;
+  renderFeed();
+});
+document.querySelector("#sort-filter").addEventListener("change", () => {
+  visibleCount = 12;
+  renderFeed();
+});
 
 dataPromise.then(([data, sourceData]) => {
   items = Array.isArray(data?.items) ? data.items.filter(isDisplayable) : [];
   sources = Array.isArray(sourceData?.sources) ? sourceData.sources : [];
+  sourceChecks = Array.isArray(data?.source_checks) ? data.source_checks : [];
   document.querySelector("#metric-total").textContent = items.length;
   document.querySelector("#metric-sources").textContent = sources.filter((source) => source.official).length;
   document.querySelector("#metric-review").textContent = items.filter((item) => item.assessment_status !== "verified").length;
   document.querySelector("#metric-verified").textContent = items.filter((item) => item.assessment_status === "verified").length;
+  renderCategorySummary();
+  updateSortOptions();
   renderCollectionStatus(data);
   renderSourceChecks(data);
   renderSources();
@@ -48,11 +70,13 @@ function isDisplayable(item) {
 }
 
 function selectView(view) {
+  currentCategory = SECTION_LABELS[view] ? view : "";
+  visibleCount = 12;
   document.querySelectorAll(".tab").forEach((tab) => tab.classList.toggle("active", tab.dataset.view === view));
   document.querySelector("#synthese-view").hidden = view !== "synthese";
   document.querySelector("#sources-view").hidden = view !== "sources";
-  document.querySelector("#feed-view").hidden = !SECTION_LABELS[view];
-  if (SECTION_LABELS[view]) {
+  document.querySelector("#feed-view").hidden = !SECTION_LABELS[view] || view === "sources";
+  if (SECTION_LABELS[view] && view !== "sources") {
     document.querySelector("#feed-eyebrow").textContent = "SECTION";
     document.querySelector("#feed-title").textContent = SECTION_LABELS[view];
     renderFeed(view);
@@ -61,19 +85,55 @@ function selectView(view) {
 }
 
 function renderFeed(category) {
-  const view = category || document.querySelector(".tab.active")?.dataset.view;
-  if (!SECTION_LABELS[view]) return;
+  const view = category || currentCategory || document.querySelector(".tab.active")?.dataset.view;
+  if (!SECTION_LABELS[view] || view === "sources") return;
+  currentCategory = view;
   const options = {
     category: view,
     query: document.querySelector("#search-input").value,
-    confidence: document.querySelector("#confidence-filter").value,
+    assessment: document.querySelector("#assessment-filter").value,
     sort: document.querySelector("#sort-filter").value
   };
   const selected = filterItems(items, options);
   document.querySelector("#feed-count").textContent = `${selected.length} information${selected.length > 1 ? "s" : ""}`;
   document.querySelector("#feed-items").innerHTML = selected.length
-    ? selected.map(renderItem).join("")
+    ? selected.slice(0, visibleCount).map(renderItem).join("")
     : `<div class="empty-state"><strong>Aucune nouveauté pertinente vérifiée</strong>Aucune entrée vérifiable n’est publiée dans cette section pour la période concernée.</div>`;
+  const remaining = Math.max(0, selected.length - visibleCount);
+  document.querySelector("#pagination-label").textContent = selected.length
+    ? `${Math.min(visibleCount, selected.length)} affichée(s) sur ${selected.length}`
+    : "";
+  document.querySelector("#show-more").hidden = remaining === 0;
+  document.querySelector("#show-more").textContent = `Charger les ${Math.min(remaining, 12)} suivantes`;
+}
+
+function renderCategorySummary() {
+  const labels = {
+    regulation: "Réglementation",
+    market: "Marché",
+    technology: "Technologies",
+    occitanie: "Occitanie",
+    sources: "Sources sociales"
+  };
+  document.querySelector("#category-summary").innerHTML = Object.entries(labels)
+    .map(([key, label]) => {
+      const count = items.filter((item) => item.category === key).length;
+      return `<button type="button" class="category-pill" data-category="${key}"><span>${label}</span><strong>${count}</strong></button>`;
+    }).join("");
+  document.querySelectorAll(".category-pill").forEach((button) => {
+    button.addEventListener("click", () => selectView(button.dataset.category));
+  });
+}
+
+function updateSortOptions() {
+  const reliability = document.querySelector("#sort-filter option[value='reliability']");
+  const impact = document.querySelector("#sort-filter option[value='impact']");
+  const hasScores = items.some((item) => scoreItem(item.scores).total !== null);
+  const hasImpact = items.some((item) => item.impact);
+  reliability.disabled = !hasScores;
+  reliability.textContent = hasScores ? "Fiabilité" : "Fiabilité (non évaluée)";
+  impact.disabled = !hasImpact;
+  impact.textContent = hasImpact ? "Impact" : "Impact (non qualifié)";
 }
 
 function renderItem(item) {
@@ -84,20 +144,38 @@ function renderItem(item) {
     return `<span title="${escapeAttribute(justification)}">${label} : ${number === null ? "Non évalué" : `${number}/2`}</span>`;
   }).join("");
   return `<article class="item-card">
-    <h3>${escapeHtml(item.title)}</h3>
-    <p>${escapeHtml(item.summary || "Résumé factuel non disponible.")}</p>
-    <p><strong>Auteur :</strong> ${escapeHtml(item.author || "Non indiqué dans le flux")} · <strong>Organisme :</strong> ${escapeHtml(item.source)}</p>
-    <p><strong>Dispositif :</strong> ${escapeHtml(item.device || "Non précisé")} · <strong>Publics :</strong> ${escapeHtml(item.audience || "Non précisé")}</p>
-    <p><strong>Publication :</strong> ${escapeHtml(item.published_at ? formatDate(item.published_at) : "Date non vérifiée")} · <strong>Collectée :</strong> ${escapeHtml(item.collected_at ? formatDate(item.collected_at) : "Date non disponible")} · <strong>Entrée en vigueur :</strong> ${escapeHtml(item.effective_at || "Non indiquée")}</p>
-    <p><strong>Conséquences :</strong> ${escapeHtml(item.consequences || "Non qualifiées")} · <strong>Source :</strong> ${escapeHtml(item.source)}</p>
-    <p><a href="${escapeAttribute(item.url)}" target="_blank" rel="noopener noreferrer">Lien direct vers la source ↗</a></p>
-    <div class="score-breakdown">${details}<span><strong>Total : ${score.total === null ? "Non évalué" : `${score.total}/10`} — ${escapeHtml(score.level)}</strong></span></div>
+    <div class="item-heading"><div><span class="item-category">${escapeHtml(categoryName(item.category))}</span><h3>${escapeHtml(item.title)}</h3></div><span class="review-badge">À vérifier</span></div>
+    <p class="item-summary">${escapeHtml(item.summary || "Résumé factuel non disponible.")}</p>
+    <div class="item-footer"><span><strong>${escapeHtml(item.source)}</strong> · ${escapeHtml(item.published_at ? formatDate(item.published_at) : "Date non vérifiée")}</span><a href="${escapeAttribute(item.url)}" target="_blank" rel="noopener noreferrer">Source originale ↗</a></div>
+    <details class="item-details"><summary>Fiche, impacts et fiabilité</summary>
+      <p><strong>Auteur :</strong> ${escapeHtml(item.author || "Non indiqué dans le flux")} · <strong>Collectée :</strong> ${escapeHtml(item.collected_at ? formatDate(item.collected_at) : "Date non disponible")}</p>
+      <p><strong>Dispositif :</strong> ${escapeHtml(item.device || "Non précisé")} · <strong>Publics :</strong> ${escapeHtml(item.audience || "Non précisé")} · <strong>Entrée en vigueur :</strong> ${escapeHtml(item.effective_at || "Non indiquée")}</p>
+      <p><strong>Conséquences :</strong> ${escapeHtml(item.consequences || "Non qualifiées")} · <strong>Évaluation :</strong> ${escapeHtml(item.assessment_status || "À vérifier")}</p>
+      <div class="score-breakdown">${details}<span><strong>Total : ${score.total === null ? "Non évalué" : `${score.total}/10`} — ${escapeHtml(score.level)}</strong></span></div>
+    </details>
   </article>`;
+}
+
+function categoryName(category) {
+  return ({
+    regulation: "Réglementation",
+    market: "Marché",
+    technology: "Technologie",
+    occitanie: "Occitanie",
+    sources: "Source sociale"
+  })[category] || "Veille";
 }
 
 function renderSources() {
   document.querySelector("#source-grid").innerHTML = sources.length
-    ? sources.map((source) => `<article class="source-card"><strong>${escapeHtml(source.name)}</strong><a href="${escapeAttribute(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.url)} ↗</a><p>${source.official ? "Source institutionnelle ou publique" : "Source professionnelle reconnue"} · ${escapeHtml(source.scope || "Périmètre à préciser")}</p></article>`).join("")
+    ? sources.map((source) => {
+      const state = sourceChecks.find((check) => check.id === source.id);
+      const stateLabel = !source.automated ? "Revue manuelle" : state?.status === "ok"
+        ? `Flux accessible · ${state.items_found} entrée(s)` : state?.status === "error"
+          ? "Flux indisponible" : "Non vérifiée";
+      const stateClass = state?.status === "ok" ? "source-ok" : state?.status === "error" ? "source-error" : "source-manual";
+      return `<article class="source-card"><div class="source-card-heading"><strong>${escapeHtml(source.name)}</strong><span class="source-state ${stateClass}">${escapeHtml(stateLabel)}</span></div><a href="${escapeAttribute(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.url)} ↗</a><p>${source.official ? "Source institutionnelle ou publique" : "Publication sociale à contrôler manuellement"} · ${escapeHtml(source.scope || "Périmètre à préciser")}</p>${state?.detail ? `<p class="source-error-detail">${escapeHtml(state.detail)}</p>` : ""}</article>`;
+    }).join("")
     : `<div class="empty-state"><strong>Répertoire indisponible</strong>Le fichier des sources n’a pas pu être chargé.</div>`;
 }
 
@@ -137,7 +215,8 @@ function renderCollectionStatus(data) {
   if (items.length) {
     document.querySelector("#empty-panel").hidden = true;
     document.querySelector("#summary-items").hidden = false;
-    document.querySelector("#summary-items-list").innerHTML = items.slice(0, 10).map(renderItem).join("");
+    document.querySelector("#summary-items-list").innerHTML = items.slice(0, 5).map(renderItem).join("");
+    document.querySelector("#browse-all").textContent = `Parcourir toutes les entrées (${items.length})`;
     document.querySelector("#collection-message").textContent =
       `${items.length} entrée(s) de flux correspondant aux mots-clés du périmètre; elles restent à vérifier humainement. Une collecte ${status === "complete" ? "complète" : "partielle"} ne garantit ni l’exactitude des affirmations ni leur portée pour CONEXIO Telecom.`;
     return;
@@ -158,13 +237,13 @@ function exportCsv() {
   const selected = filterItems(items, {
     category,
     query: document.querySelector("#search-input").value,
-    confidence: document.querySelector("#confidence-filter").value,
+    assessment: document.querySelector("#assessment-filter").value,
     sort: document.querySelector("#sort-filter").value
   });
-  const headers = ["Titre", "Résumé", "Domaine", "Organisme", "Dispositif", "Public", "Publication", "Entrée en vigueur", "Conséquences", "Source", "URL", "Auteur /2", "Date /2", "Sources /2", "Cohérence /2", "Intention /2", "Total /10"];
+  const headers = ["Titre", "Résumé", "Domaine", "Organisme", "Dispositif", "Public", "Publication", "Entrée en vigueur", "Conséquences", "Source", "URL", "Statut d'évaluation", "Auteur /2", "Date /2", "Sources /2", "Cohérence /2", "Intention /2", "Total /10"];
   const rows = selected.map((item) => {
     const total = scoreItem(item.scores).total;
-    return [item.title, item.summary, item.category, item.organization, item.device, item.audience, item.published_at, item.effective_at, item.consequences, item.source, item.url, bounded(item.scores?.author) ?? "", bounded(item.scores?.date) ?? "", bounded(item.scores?.source) ?? "", bounded(item.scores?.coherence) ?? "", bounded(item.scores?.intent) ?? "", total ?? ""];
+    return [item.title, item.summary, item.category, item.organization, item.device, item.audience, item.published_at, item.effective_at, item.consequences, item.source, item.url, item.assessment_status || "À vérifier", bounded(item.scores?.author) ?? "", bounded(item.scores?.date) ?? "", bounded(item.scores?.source) ?? "", bounded(item.scores?.coherence) ?? "", bounded(item.scores?.intent) ?? "", total ?? ""];
   });
   const csv = [headers, ...rows].map((row) => row.map(csvCell).join(";")).join("\r\n");
   const link = document.createElement("a");

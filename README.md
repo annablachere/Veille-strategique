@@ -22,7 +22,9 @@ Puis ouvrir `http://localhost:8000`.
 
 Une GitHub Action collecte les flux RSS/Atom publics configurés le premier jour du mois à 06:17 UTC. Elle archive les résultats dans `data/archive/AAAA-MM.json` et met à jour `data/informations.json`, qui alimente cette page GitHub Pages. Elle peut aussi être lancée à la demande dans **Actions → Collecte mensuelle → Run workflow**; le champ facultatif `month` accepte `AAAA-MM` (vide : mois précédent). Le mois en cours est collecté du premier jour jusqu’au jour d’exécution.
 
-La collecte ne contourne ni authentification ni restrictions d’accès. Les sources sans flux public sont signalées en erreur, les réseaux sociaux restent à consulter manuellement. Les flux sont filtrés par mots-clés : une entrée collectée est une piste à vérifier, pas une analyse ni une conclusion. Le collecteur n’attribue aucun score de fiabilité; les cinq critères restent « non évalués » jusqu’à une revue humaine. Le workflow nécessite que les GitHub Actions et l’écriture du dépôt soient autorisées dans les paramètres du dépôt.
+La collecte ne contourne ni authentification ni restrictions d’accès. Les sources sans flux public sont signalées en erreur, les réseaux sociaux restent à consulter manuellement. Les flux sont filtrés par mots-clés : une entrée collectée est une piste à vérifier, pas une analyse ni une conclusion. Le collecteur n’attribue aucun score de fiabilité; les cinq critères restent « non évalués » jusqu’à une revue humaine.
+
+L’interface résume les cinq entrées les plus récentes, permet de parcourir les résultats par pages de 12, filtre par état de revue et affiche l’état de chaque source. Les tris par score et par impact sont désactivés tant qu’aucune valeur n’a été qualifiée. Le workflow nécessite que les GitHub Actions et l’écriture du dépôt soient autorisées dans les paramètres du dépôt.
 
 ## Structure
 
