@@ -1,24 +1,17 @@
 export const CRITERIA = [
-  ["author", "Auteur", "Identité et expertise explicitement attribuées."],
-  ["date", "Date", "Date de publication présente et analysable."],
-  ["source", "Source", "Origine directe et niveau de vérifiabilité documentaire."],
-  ["claims", "Propos", "Précision, cohérence et preuves des affirmations."],
-  ["intent", "Intention", "Objectif éditorial et éventuels conflits d’intérêts."]
+  ["author", "Auteur", "Identité, reconnaissance et compétence vérifiables."],
+  ["date", "Date", "Date de publication vérifiée et actualité adaptée."],
+  ["source", "Source(s)", "Origine primaire identifiée, reprise distinguée."],
+  ["coherence", "Cohérence", "Propos factuel, logique, vérifiable et corroboré."],
+  ["intent", "Intention", "Objectif compréhensible et conflits d’intérêts évalués avec preuves."]
 ];
 
 export function scoreItem(scores = {}) {
-  const total = CRITERIA.reduce((sum, [key]) => sum + clamp(scores[key]), 0);
-  return { total, percentage: Math.round((total / 25) * 100) };
+  const total = CRITERIA.reduce((sum, [key]) => sum + bounded(scores[key]), 0);
+  return { total, level: total >= 8 ? "Fiabilité élevée" : total >= 6 ? "Fiabilité moyenne" : "Fiabilité limitée" };
 }
 
-function clamp(value) {
+function bounded(value) {
   const score = Number(value);
-  return Number.isInteger(score) && score >= 0 && score <= 5 ? score : 0;
-}
-
-export function reliabilityLevel(percentage) {
-  if (percentage >= 80) return { label: "Très fiable", className: "level-high" };
-  if (percentage >= 60) return { label: "Fiable · vérifier", className: "level-good" };
-  if (percentage >= 40) return { label: "Fiabilité limitée", className: "level-warn" };
-  return { label: "Peu fiable · écarter", className: "level-low" };
+  return Number.isInteger(score) && score >= 0 && score <= 2 ? score : 0;
 }

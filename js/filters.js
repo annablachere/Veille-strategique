@@ -1,28 +1,25 @@
-import { scoreItem } from "./scoring.js";
-
-export function filterItems(items, { category, query = "", priority = "", sort = "date" } = {}) {
-  const needle = query.trim().toLocaleLowerCase("fr");
-  const filtered = items.filter((item) => {
+export function filterItems(items, options = {}) {
+  const category = options.category;
+  const query = (options.query || "").trim().toLocaleLowerCase("fr");
+  const confidence = options.confidence || "";
+  const sort = options.sort || "date";
+  const score = (item) => Object.values(item.scores || {}).reduce((sum, value) => sum + bounded(value), 0);
+  return items.filter((item) => {
     if (category && item.category !== category) return false;
-    if (priority === "unqualified" && item.priority) return false;
-    if (priority && priority !== "unqualified" && item.priority !== priority) return false;
-    if (!needle) return true;
-    return [item.title, item.summary, item.author, item.source, item.category]
-      .some((value) => String(value || "").toLocaleLowerCase("fr").includes(needle));
-  });
-
-  return filtered.sort((a, b) => {
-    if (sort === "reliability") return scoreItem(b.scores).percentage - scoreItem(a.scores).percentage || dateValue(b) - dateValue(a);
-    if (sort === "priority") return priorityValue(b.priority) - priorityValue(a.priority) || dateValue(b) - dateValue(a);
-    return dateValue(b) - dateValue(a);
+    if (confidence === "high" && score(item) < 8) return false;
+    if (confidence === "medium" && (score(item) < 6 || score(item) >= 8)) return false;
+    if (confidence === "low" && score(item) >= 6) return false;
+    if (!query) return true;
+    return [item.title, item.summary, item.source, item.device, item.organization]
+      .some((value) => String(value || "").toLocaleLowerCase("fr").includes(query));
+  }).sort((a, b) => {
+    if (sort === "reliability") return score(b) - score(a);
+    if (sort === "impact") return (b.impact || "").localeCompare(a.impact || "", "fr");
+    return Date.parse(b.published_at || "") - Date.parse(a.published_at || "");
   });
 }
 
-function dateValue(item) {
-  const parsed = Date.parse(item.published_at || "");
-  return Number.isNaN(parsed) ? 0 : parsed;
-}
-
-function priorityValue(priority) {
-  return ({ critical: 4, high: 3, medium: 2, low: 1 })[priority] || 0;
+function bounded(value) {
+  const number = Number(value);
+  return Number.isInteger(number) && number >= 0 && number <= 2 ? number : 0;
 }
