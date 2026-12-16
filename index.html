@@ -15,7 +15,7 @@
       <span class="brand-mark">C</span>
       <span><strong>CONEXIO</strong><small>TELECOM · VEILLE STRATÉGIQUE</small></span>
     </a>
-    <div class="period" id="period-label">Décembre 2026 · mise à jour au 16</div>
+    <div class="period" id="period-label">Chargement de la période…</div>
   </header>
 
   <main id="main" class="shell">
@@ -33,7 +33,7 @@
 
     <section class="notice" role="status">
       <div class="notice-icon">i</div>
-      <div><strong>Synthèse vérifiée sans actualité nouvelle ajoutée</strong><p>Cette page ne publie que des éléments vérifiables. En l’absence d’information récente consultée et confirmée, elle n’invente ni règle, ni date, ni conséquence.</p></div>
+      <div><strong id="collection-title">Collecte mensuelle en attente</strong><p id="collection-message">La collecte ne publie que les éléments trouvés dans des flux publics; chaque résultat automatique reste à vérifier.</p></div>
     </section>
 
     <nav class="tabs" aria-label="Sections de la synthèse">
@@ -48,21 +48,22 @@
     <section id="synthese-view" class="view">
       <div class="section-heading">
         <div><p class="eyebrow">A · INFORMATIONS ESSENTIELLES</p><h2>Bilan mensuel</h2></div>
-        <span class="realization">Période : 1–16 décembre 2026 · mise à jour au 16 décembre</span>
+        <span id="report-period" class="realization">Période mensuelle en attente de collecte</span>
       </div>
 
       <div class="metrics">
         <article><span>Informations pertinentes</span><strong id="metric-total">0</strong><small>non vérifiées = exclues</small></article>
         <article><span>Sources publiques référencées</span><strong id="metric-sources">—</strong><small>dans le répertoire de veille</small></article>
-        <article><span>Informations à confirmer</span><strong>0</strong><small>aucune allégation incertaine publiée</small></article>
-        <article><span>Nouveautés vérifiées</span><strong>0</strong><small>aucune donnée récente confirmée</small></article>
+        <article><span>À vérifier</span><strong id="metric-review">0</strong><small>entrées RSS/Atom non validées</small></article>
+        <article><span>Validées humainement</span><strong id="metric-verified">0</strong><small>aucune validation automatique</small></article>
       </div>
 
-      <section class="panel empty-panel">
-        <h3>Aucune nouveauté pertinente vérifiée</h3>
-        <p>Aucune information nouvelle n’est publiée dans cette synthèse faute de consultation complète et vérifiable des sources primaires pour la période du 1er au 16 décembre 2026.</p>
-        <p>Cette absence de contenu ne signifie pas qu’aucune évolution n’a eu lieu. Elle signifie seulement qu’aucun fait récent n’a pu être vérifié et retenu selon les règles ci-dessous.</p>
+      <section id="empty-panel" class="panel empty-panel">
+        <h3>Aucune entrée collectée pour cette période</h3>
+        <p id="empty-message">La prochaine exécution de la collecte renseignera cette synthèse si des flux publics fournissent des publications dans la période.</p>
+        <p>Une entrée de flux est un signal à examiner, pas une confirmation de ses affirmations ni de son applicabilité à CONEXIO Telecom.</p>
       </section>
+      <section id="summary-items" class="summary-items" hidden><h3>Publications collectées — à vérifier</h3><div id="summary-items-list" class="item-list"></div></section>
 
       <div class="two-columns">
         <section class="panel">
@@ -85,7 +86,7 @@
         <p class="eyebrow">I · BILAN DE LA VEILLE</p>
         <div class="balance-grid">
           <div><strong>Sources effectivement tentées</strong><p id="checked-sources">Chargement du journal de consultation…</p></div>
-          <div><strong>Limites rencontrées</strong><p id="access-limit">Chargement du journal de consultation…</p></div>
+          <div><strong>État de collecte</strong><p id="access-limit">Chargement du journal de consultation…</p></div>
           <div><strong>Catégories sans nouveauté vérifiée</strong><p>Réglementation, marché, concurrence, technologies, Occitanie, réseaux sociaux et publications vidéo. Les sources n’ayant pas pu être ouvertes, cela ne signifie pas qu’aucune évolution n’a eu lieu.</p></div>
         </div>
       </section>
@@ -120,7 +121,7 @@
           <div><strong>Cohérence · /2</strong><span>Propos factuel, logique, vérifiable et corroboré.</span></div>
           <div><strong>Intention · /2</strong><span>Objectif compréhensible et conflit d’intérêts évalué avec preuves.</span></div>
         </div>
-        <p class="method-note">0 : absent, non vérifiable ou problème important · 1 : partiel ou incertain · 2 : vérifié et satisfaisant. Cette note ne mesure ni la probabilité que l’affirmation soit vraie ni une garantie.</p>
+        <p class="method-note">0 : absent, non vérifiable ou problème important · 1 : partiel ou incertain · 2 : vérifié et satisfaisant. Les notes sont laissées « non évaluées » par le collecteur; une personne doit apprécier les cinq critères. Cette note ne mesure ni la probabilité que l’affirmation soit vraie ni une garantie.</p>
       </section>
       <section class="source-grid" id="source-grid"></section>
     </section>

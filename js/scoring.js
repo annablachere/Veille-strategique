@@ -7,11 +7,16 @@ export const CRITERIA = [
 ];
 
 export function scoreItem(scores = {}) {
-  const total = CRITERIA.reduce((sum, [key]) => sum + bounded(scores[key]), 0);
+  const values = CRITERIA.map(([key]) => bounded(scores[key]));
+  if (values.some((value) => value === null)) {
+    return { total: null, level: "Non notée" };
+  }
+  const total = values.reduce((sum, value) => sum + value, 0);
   return { total, level: total >= 8 ? "Fiabilité élevée" : total >= 6 ? "Fiabilité moyenne" : "Fiabilité limitée" };
 }
 
 function bounded(value) {
+  if (value === null || value === undefined || value === "") return null;
   const score = Number(value);
-  return Number.isInteger(score) && score >= 0 && score <= 2 ? score : 0;
+  return Number.isInteger(score) && score >= 0 && score <= 2 ? score : null;
 }
