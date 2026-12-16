@@ -31,6 +31,7 @@ dataPromise.then(([data, sourceData]) => {
   sources = Array.isArray(sourceData?.sources) ? sourceData.sources : [];
   document.querySelector("#metric-total").textContent = items.length;
   document.querySelector("#metric-sources").textContent = sources.filter((source) => source.official).length;
+  renderSourceChecks(data);
   renderSources();
   renderFeed();
 });
@@ -96,6 +97,15 @@ function renderSources() {
     : `<div class="empty-state"><strong>Répertoire indisponible</strong>Le fichier des sources n’a pas pu être chargé.</div>`;
 }
 
+function renderSourceChecks(data) {
+  const checks = Array.isArray(data?.source_checks) ? data.source_checks : [];
+  const names = checks.map((check) => check.name);
+  document.querySelector("#checked-sources").textContent = names.length
+    ? `${names.join(", ")} — liens consultés le ${formatDate(data.realized_at)}.`
+    : "Aucune source n’a encore été testée.";
+  document.querySelector("#access-limit").textContent = data?.limits || "Aucune limite de consultation consignée.";
+}
+
 function exportCsv() {
   const selected = filterItems(items, {
     category: document.querySelector(".tab.active")?.dataset.view,
@@ -119,6 +129,10 @@ function exportCsv() {
 function bounded(value) {
   const number = Number(value);
   return Number.isInteger(number) && number >= 0 && number <= 2 ? number : 0;
+}
+function formatDate(value) {
+  const date = new Date(`${value}T12:00:00Z`);
+  return Number.isNaN(date.getTime()) ? "date non disponible" : new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" }).format(date);
 }
 function csvCell(value) { return `"${String(value ?? "").replace(/"/g, '""')}"`; }
 function escapeHtml(value) { return String(value ?? "").replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]); }

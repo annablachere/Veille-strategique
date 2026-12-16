@@ -4,5 +4,14 @@
   "realized_at":"2026-12-16",
   "items": [],
   "collection_status":"no_verified_update",
-  "limits":"Accès direct aux sources, publication de la synthèse ou vérification exhaustive non disponible dans la présente session."
+  "source_checks":[
+    {"name":"ARCEP","url":"https://www.arcep.fr/actualites/actualites-et-communiques-de-presse.html","checked_at":"2026-12-16","status":"failed","detail":"Échec de résolution DNS depuis l’environnement de consultation."},
+    {"name":"ANFR","url":"https://www.anfr.fr/actualites/","checked_at":"2026-12-16","status":"failed","detail":"Échec de résolution DNS depuis l’environnement de consultation."},
+    {"name":"ANSSI","url":"https://cyber.gouv.fr/actualites","checked_at":"2026-12-16","status":"failed","detail":"Échec de résolution DNS depuis l’environnement de consultation."},
+    {"name":"CNIL","url":"https://www.cnil.fr/fr/actualites","checked_at":"2026-12-16","status":"failed","detail":"Échec de résolution DNS depuis l’environnement de consultation."},
+    {"name":"Autorité de la concurrence","url":"https://www.autoritedelaconcurrence.fr/fr/communiques-de-presse","checked_at":"2026-12-16","status":"failed","detail":"Échec de résolution DNS depuis l’environnement de consultation."},
+    {"name":"Ministère de l’Économie","url":"https://www.economie.gouv.fr/actualites","checked_at":"2026-12-16","status":"failed","detail":"Échec de résolution DNS depuis l’environnement de consultation."},
+    {"name":"Commission européenne — numérique","url":"https://digital-strategy.ec.europa.eu/en/news","checked_at":"2026-12-16","status":"failed","detail":"Échec de résolution DNS depuis l’environnement de consultation."}
+  ],
+  "limits":"Les sources prioritaires testées n’ont pas pu être consultées depuis l’environnement en raison d’échecs DNS. Aucune actualité n’a donc été vérifiée ni ajoutée. Les sources sociales et vidéos n’ont pas été consultées."
 }
