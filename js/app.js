@@ -111,7 +111,7 @@ function exportCsv() {
   const csv = [headers, ...rows].map((row) => row.map(csvCell).join(";")).join("\r\n");
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" }));
-  link.download = "veille-conexio-telecom-2026-12-16.csv";
+  link.download = "veille-mensuelle-conexio-telecom-2026-12.csv";
   link.click();
   URL.revokeObjectURL(link.href);
 }

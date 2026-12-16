@@ -1,6 +1,6 @@
 # Veille stratégique — CONEXIO Telecom
 
-Interface HTML responsive pour une synthèse hebdomadaire française couvrant les télécommunications professionnelles, la réglementation, le marché, les technologies et l’Occitanie.
+Interface HTML responsive pour une synthèse mensuelle française couvrant les télécommunications professionnelles, la réglementation, le marché, les technologies et l’Occitanie.
 
 ## Utilisation
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "period": {"start":"2026-12-10","end":"2026-12-16"},
+  "period": {"start":"2026-12-01","end":"2026-12-16"},
   "realized_at":"2026-12-16",
   "items": [],
   "collection_status":"no_verified_update",
