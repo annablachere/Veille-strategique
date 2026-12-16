@@ -1,0 +1,8 @@
+{
+  "name": "conexio-telecom-veille",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/frontend.test.mjs"
+  }
+}

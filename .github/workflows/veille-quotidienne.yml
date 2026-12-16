@@ -1,0 +1,70 @@
+name: Veille quotidienne
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "css/**"
+      - "js/**"
+      - "data/sources.json"
+      - "scripts/**"
+      - "tests/**"
+      - "package.json"
+      - ".github/workflows/veille-quotidienne.yml"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: veille-pages
+  cancel-in-progress: true
+
+jobs:
+  collect-and-publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Configurer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Configurer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Vérifier le collecteur
+        run: python -m unittest discover -s tests -v
+      - name: Vérifier le scoring et les filtres
+        run: npm test
+      - name: Collecter les flux déclarés
+        run: python scripts/collect.py
+      - name: Enregistrer les nouvelles données
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/informations.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Actualiser les données de veille"
+            git push
+          fi
+      - name: Configurer GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Préparer le site statique
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+      - name: Publier le site
+        id: deployment
+        uses: actions/deploy-pages@v4

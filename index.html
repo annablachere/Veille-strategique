@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10263f">
+  <meta name="description" content="Tableau de veille stratégique sourcée pour CONEXIO Telecom.">
+  <title>Veille stratégique | CONEXIO Telecom</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="topbar">
+    <a class="brand" href="#dashboard" aria-label="CONEXIO Telecom, tableau de bord">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span><strong>CONEXIO</strong><small>TELECOM · VEILLE STRATÉGIQUE</small></span>
+    </a>
+    <div class="topbar-meta"><span class="live-dot"></span><span id="update-label">Chargement des données…</span></div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">CENTRE DE VEILLE · FRANCE</p>
+        <h1>Environnement stratégique</h1>
+        <p class="intro-copy">Informations issues de sources identifiées. Chaque entrée conserve son lien d’origine et son évaluation documentaire.</p>
+      </div>
+      <button id="export-button" class="button button-outline" type="button">↓ <span>Exporter en CSV</span></button>
+    </section>
+
+    <section id="collection-alert" class="collection-alert" aria-live="polite" hidden></section>
+
+    <nav class="tabs" aria-label="Rubriques de veille">
+      <button class="tab active" data-view="dashboard" type="button">Vue d’ensemble</button>
+      <button class="tab" data-view="competitive" type="button">Concurrentielle</button>
+      <button class="tab" data-view="commercial" type="button">Commerciale</button>
+      <button class="tab" data-view="regulatory" type="button">Réglementaire</button>
+      <button class="tab" data-view="reputation" type="button">E-réputation</button>
+      <button class="tab" data-view="scoring" type="button">Fiabilité & méthode</button>
+    </nav>
+
+    <section id="dashboard-view" class="view">
+      <div class="section-heading">
+        <div><p class="eyebrow">SUIVI DOCUMENTAIRE</p><h2>Tableau de bord</h2></div>
+        <span id="updated-at" class="muted"></span>
+      </div>
+      <div id="metrics" class="metrics"></div>
+      <div class="dashboard-grid">
+        <section class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">RÉPARTITION</p><h3>Informations par axe</h3></div></div>
+          <div id="category-chart" class="category-chart"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">SOURCES</p><h3>État de la collecte</h3></div></div>
+          <div id="source-status" class="source-status"></div>
+        </section>
+      </div>
+      <section class="panel latest-panel">
+        <div class="panel-heading"><div><p class="eyebrow">DERNIÈRES PUBLICATIONS</p><h3>Flux collectés</h3></div><span id="latest-count" class="muted"></span></div>
+        <div id="latest-items" class="item-list"></div>
+      </section>
+    </section>
+
+    <section id="feed-view" class="view" hidden>
+      <div class="section-heading">
+        <div><p id="feed-eyebrow" class="eyebrow">VEILLE</p><h2 id="feed-title">Informations</h2></div>
+        <span id="feed-count" class="muted"></span>
+      </div>
+      <div class="filters panel">
+        <label class="search-field"><span class="sr-only">Rechercher</span><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Rechercher un mot-clé…" autocomplete="off"></label>
+        <label class="filter-field">Priorité
+          <select id="priority-filter"><option value="">Toutes</option><option value="critical">Critique</option><option value="high">Élevée</option><option value="medium">Moyenne</option><option value="low">Faible</option><option value="unqualified">Non qualifiée</option></select>
+        </label>
+        <label class="filter-field">Trier par
+          <select id="sort-filter"><option value="date">Date (récent)</option><option value="reliability">Fiabilité (élevée)</option><option value="priority">Priorité</option></select>
+        </label>
+      </div>
+      <div id="feed-items" class="item-list"></div>
+    </section>
+
+    <section id="scoring-view" class="view" hidden>
+      <div class="section-heading"><div><p class="eyebrow">TRANSPARENCE</p><h2>Fiabilité & méthode</h2></div></div>
+      <section class="panel methodology">
+        <h3>Évaluation documentaire sur 25 points</h3>
+        <p>Chaque critère est noté de 0 à 5. Le taux est recalculé automatiquement : <strong>(somme des cinq notes ÷ 25) × 100</strong>. L’import automatique ne vérifie pas la véracité des propos et ne déduit pas l’intention éditoriale : ces deux notes restent à 0 et les informations ne sont pas validées pour une décision.</p>
+        <div id="rubric" class="rubric"></div>
+        <div class="reliability-legend">
+          <span class="level level-high">80–100 % · Très fiable</span><span class="level level-good">60–79 % · Vérification recommandée</span><span class="level level-warn">40–59 % · Vérification obligatoire</span><span class="level level-low">0–39 % · À écarter des conclusions</span>
+        </div>
+      </section>
+      <div class="section-heading subsection-heading"><div><p class="eyebrow">À CONTRÔLER</p><h3>Informations sous 60 %</h3></div></div>
+      <div id="verification-items" class="item-list"></div>
+    </section>
+
+    <footer class="footer"><span>CONEXIO Telecom · Veille stratégique</span><span>Collecte automatique des flux disponibles · Validation factuelle humaine requise</span></footer>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

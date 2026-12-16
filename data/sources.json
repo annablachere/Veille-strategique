@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {"id":"arcep","name":"ARCEP","category":"regulatory","url":"https://www.arcep.fr/actualites/actualites-et-communiques-de-presse.html","source_score":5,"official":true,"enabled":true},
+    {"id":"cnil","name":"CNIL","category":"regulatory","url":"https://www.cnil.fr/fr/actualites","source_score":5,"official":true,"enabled":true},
+    {"id":"anssi","name":"ANSSI","category":"regulatory","url":"https://cyber.gouv.fr/actualites","source_score":5,"official":true,"enabled":true},
+    {"id":"anfr","name":"ANFR","category":"regulatory","url":"https://www.anfr.fr/actualites/","source_score":5,"official":true,"enabled":true},
+    {"id":"legifrance","name":"Légifrance","category":"regulatory","url":"https://www.legifrance.gouv.fr/","source_score":5,"official":true,"enabled":true},
+    {"id":"eurlex","name":"EUR-Lex","category":"regulatory","url":"https://eur-lex.europa.eu/homepage.html","source_score":5,"official":true,"enabled":true},
+    {"id":"commission-europeenne","name":"Commission européenne","category":"regulatory","url":"https://commission.europa.eu/news_en","source_score":5,"official":true,"enabled":true},
+    {"id":"autorite-concurrence","name":"Autorité de la concurrence","category":"competitive","url":"https://www.autoritedelaconcurrence.fr/fr/communiques-de-presse","source_score":5,"official":true,"enabled":true},
+    {"id":"boamp","name":"BOAMP","category":"commercial","url":"https://www.boamp.fr/","source_score":5,"official":true,"enabled":true},
+    {"id":"place","name":"PLACE – Achats de l’État","category":"commercial","url":"https://www.marches-publics.gouv.fr/","source_score":5,"official":true,"enabled":true},
+    {"id":"ted","name":"TED – marchés publics européens","category":"commercial","url":"https://ted.europa.eu/","source_score":5,"official":true,"enabled":true},
+    {"id":"insee","name":"INSEE","category":"commercial","url":"https://www.insee.fr/fr/information/1300624","source_score":5,"official":true,"enabled":true},
+    {"id":"data-gouv","name":"data.gouv.fr","category":"commercial","url":"https://www.data.gouv.fr/fr/","source_score":5,"official":true,"enabled":true},
+    {"id":"les-echos","name":"Les Échos","category":"competitive","url":"https://www.lesechos.fr/","source_score":3,"official":false,"enabled":true},
+    {"id":"la-tribune","name":"La Tribune","category":"competitive","url":"https://www.latribune.fr/","source_score":3,"official":false,"enabled":true},
+    {"id":"bfm-business","name":"BFM Business","category":"competitive","url":"https://www.bfmtv.com/economie/","source_score":3,"official":false,"enabled":true},
+    {"id":"google-business","name":"Google Business Profile","category":"reputation","url":"https://www.google.com/business/","source_score":0,"official":false,"enabled":false,"reason":"Connexion/API et fiche CONEXIO Telecom à autoriser."},
+    {"id":"linkedin","name":"LinkedIn – pages officielles","category":"reputation","url":"https://www.linkedin.com/","source_score":0,"official":false,"enabled":false,"reason":"Accès aux pages et API à autoriser; aucune collecte sans authentification."},
+    {"id":"reseaux-sociaux","name":"Réseaux sociaux CONEXIO Telecom","category":"reputation","url":"https://www.linkedin.com/","source_score":0,"official":false,"enabled":false,"reason":"URL des comptes officiels et accès de collecte à fournir."}
+  ]
+}
