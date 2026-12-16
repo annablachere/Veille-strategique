@@ -27,6 +27,15 @@ class CollectTests(unittest.TestCase):
         self.assertTrue(relevant("Décision sur la fibre", "Accès au réseau"))
         self.assertFalse(relevant("Nouvelle campagne culturelle", "Un événement régional"))
 
+    def test_feed_html_entities_are_decoded_for_display(self):
+        body = b"""<rss><channel><item><title>R&amp;D fibre</title>
+        <link>https://official.example/fibre</link>
+        <description>Evolution fibre professionnelle &amp; reseau.</description>
+        <pubDate>Tue, 16 Dec 2025 10:00:00 +0100</pubDate></item></channel></rss>"""
+        source = {"category": "technology", "name": "Source publique", "url": "https://official.example/"}
+        entry = parse_feed(body, source, source["url"], "2025-12-17T00:00:00Z")[0]
+        self.assertEqual(entry["title"], "R&D fibre")
+
     def test_feed_parser_keeps_primary_link_and_leaves_scoring_unassessed(self):
         body = """<rss><channel><item>
         <title>Evolution fibre professionnelle</title>

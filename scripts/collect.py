@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import html
 import os
 import re
 import sys
@@ -139,7 +140,7 @@ def parse_date(value: str) -> str | None:
 
 
 def plain_text(value: str) -> str:
-    value = re.sub(r"<[^>]*>", " ", value)
+    value = html.unescape(re.sub(r"<[^>]*>", " ", value))
     return re.sub(r"\s+", " ", value).strip()
 
 
@@ -255,7 +256,7 @@ def collect() -> int:
     }
 
     statuses = []
-    totals = {"feeds_found": 0, "entries_read": 0, "entries_relevant": 0, "entries_without_date": 0}
+    totals = {"feeds_found": 0, "entries_read": 0, "entries_keyword_matched": 0, "entries_without_date": 0}
     for source in sources_document.get("sources", []):
         if not source.get("automated", False):
             statuses.append({
@@ -293,7 +294,7 @@ def collect() -> int:
             })
             totals["feeds_found"] += len(feeds)
             totals["entries_read"] += entries_read
-            totals["entries_relevant"] += len(found)
+            totals["entries_keyword_matched"] += len(found)
             totals["entries_without_date"] += undated
         except (urllib.error.URLError, TimeoutError, ValueError, ET.ParseError, KeyError, OSError) as error:
             detail = str(error.reason) if isinstance(error, urllib.error.URLError) else str(error)

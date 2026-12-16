@@ -86,8 +86,9 @@ function renderItem(item) {
   return `<article class="item-card">
     <h3>${escapeHtml(item.title)}</h3>
     <p>${escapeHtml(item.summary || "Résumé factuel non disponible.")}</p>
+    <p><strong>Auteur :</strong> ${escapeHtml(item.author || "Non indiqué dans le flux")} · <strong>Organisme :</strong> ${escapeHtml(item.source)}</p>
     <p><strong>Dispositif :</strong> ${escapeHtml(item.device || "Non précisé")} · <strong>Publics :</strong> ${escapeHtml(item.audience || "Non précisé")}</p>
-    <p><strong>Publication :</strong> ${escapeHtml(item.published_at || "Date non vérifiée")} · <strong>Entrée en vigueur :</strong> ${escapeHtml(item.effective_at || "Non indiquée")}</p>
+    <p><strong>Publication :</strong> ${escapeHtml(item.published_at ? formatDate(item.published_at) : "Date non vérifiée")} · <strong>Collectée :</strong> ${escapeHtml(item.collected_at ? formatDate(item.collected_at) : "Date non disponible")} · <strong>Entrée en vigueur :</strong> ${escapeHtml(item.effective_at || "Non indiquée")}</p>
     <p><strong>Conséquences :</strong> ${escapeHtml(item.consequences || "Non qualifiées")} · <strong>Source :</strong> ${escapeHtml(item.source)}</p>
     <p><a href="${escapeAttribute(item.url)}" target="_blank" rel="noopener noreferrer">Lien direct vers la source ↗</a></p>
     <div class="score-breakdown">${details}<span><strong>Total : ${score.total === null ? "Non évalué" : `${score.total}/10`} — ${escapeHtml(score.level)}</strong></span></div>
@@ -138,16 +139,16 @@ function renderCollectionStatus(data) {
     document.querySelector("#summary-items").hidden = false;
     document.querySelector("#summary-items-list").innerHTML = items.slice(0, 10).map(renderItem).join("");
     document.querySelector("#collection-message").textContent =
-      `${items.length} entrée(s) pertinentes extraites de flux publics; elles restent à vérifier humainement. Une collecte ${status === "complete" ? "complète" : "partielle"} ne garantit ni l’exactitude des affirmations ni leur portée pour CONEXIO Telecom.`;
+      `${items.length} entrée(s) de flux correspondant aux mots-clés du périmètre; elles restent à vérifier humainement. Une collecte ${status === "complete" ? "complète" : "partielle"} ne garantit ni l’exactitude des affirmations ni leur portée pour CONEXIO Telecom.`;
     return;
   }
   document.querySelector("#empty-panel").hidden = false;
   document.querySelector("#summary-items").hidden = true;
   document.querySelector("#empty-message").textContent = summary
-    ? `${summary.sources_ok}/${summary.sources_checked} sources ont fourni un flux accessible; ${summary.sources_failed} source(s) sont en erreur. Aucun résultat pertinent n’a été retenu pour la période.`
+    ? `${summary.sources_ok}/${summary.sources_checked} sources ont fourni un flux accessible; ${summary.sources_failed} source(s) sont en erreur. Aucune entrée correspondant aux mots-clés n’a été retenue pour la période.`
     : (data?.limits || "La prochaine exécution renseignera cette synthèse si des flux publics contiennent des publications pertinentes.");
   document.querySelector("#collection-message").textContent = summary
-    ? `${summary.entries_read} publication(s) lue(s), ${summary.entries_relevant} correspondance(s) thématique(s) dans les flux; aucune note ni analyse n’est générée automatiquement.`
+    ? `${summary.entries_read} publication(s) lue(s), ${summary.entries_keyword_matched} correspondance(s) de mots-clés; aucune note ni analyse n’est générée automatiquement.`
     : "La collecte mensuelle n’a pas encore été exécutée.";
 }
 
