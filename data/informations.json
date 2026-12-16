@@ -1,7 +1,122 @@
 {
   "schema_version": 1,
-  "last_run": null,
-  "updated_at": null,
+  "last_run": "2026-12-16T13:36:23Z",
+  "updated_at": "2026-12-16T13:36:23Z",
   "items": [],
-  "source_status": []
+  "source_status": [
+    {
+      "id": "arcep",
+      "status": "error",
+      "items_found": 0,
+      "detail": "Not Found"
+    },
+    {
+      "id": "cnil",
+      "status": "error",
+      "items_found": 0,
+      "detail": "Aucun flux RSS/Atom autodéclaré sur la page source."
+    },
+    {
+      "id": "anssi",
+      "status": "error",
+      "items_found": 0,
+      "detail": "Aucun flux RSS/Atom autodéclaré sur la page source."
+    },
+    {
+      "id": "anfr",
+      "status": "error",
+      "items_found": 0,
+      "detail": "Not Found"
+    },
+    {
+      "id": "legifrance",
+      "status": "error",
+      "items_found": 0,
+      "detail": "Forbidden"
+    },
+    {
+      "id": "eurlex",
+      "status": "error",
+      "items_found": 0,
+      "detail": "Aucun flux RSS/Atom autodéclaré sur la page source."
+    },
+    {
+      "id": "commission-europeenne",
+      "status": "error",
+      "items_found": 0,
+      "detail": "Aucun flux RSS/Atom autodéclaré sur la page source."
+    },
+    {
+      "id": "autorite-concurrence",
+      "status": "error",
+      "items_found": 0,
+      "detail": "Aucun flux RSS/Atom autodéclaré sur la page source."
+    },
+    {
+      "id": "boamp",
+      "status": "error",
+      "items_found": 0,
+      "detail": "Aucun flux RSS/Atom autodéclaré sur la page source."
+    },
+    {
+      "id": "place",
+      "status": "error",
+      "items_found": 0,
+      "detail": "Aucun flux RSS/Atom autodéclaré sur la page source."
+    },
+    {
+      "id": "ted",
+      "status": "error",
+      "items_found": 0,
+      "detail": "Aucun flux RSS/Atom autodéclaré sur la page source."
+    },
+    {
+      "id": "insee",
+      "status": "error",
+      "items_found": 0,
+      "detail": "Aucun flux RSS/Atom autodéclaré sur la page source."
+    },
+    {
+      "id": "data-gouv",
+      "status": "error",
+      "items_found": 0,
+      "detail": "Aucun flux RSS/Atom autodéclaré sur la page source."
+    },
+    {
+      "id": "les-echos",
+      "status": "error",
+      "items_found": 0,
+      "detail": "Forbidden"
+    },
+    {
+      "id": "la-tribune",
+      "status": "error",
+      "items_found": 0,
+      "detail": "Aucun flux RSS/Atom autodéclaré sur la page source."
+    },
+    {
+      "id": "bfm-business",
+      "status": "error",
+      "items_found": 0,
+      "detail": "Aucun flux RSS/Atom autodéclaré sur la page source."
+    },
+    {
+      "id": "google-business",
+      "status": "disabled",
+      "items_found": 0,
+      "detail": "Connexion/API et fiche CONEXIO Telecom à autoriser."
+    },
+    {
+      "id": "linkedin",
+      "status": "disabled",
+      "items_found": 0,
+      "detail": "Accès aux pages et API à autoriser; aucune collecte sans authentification."
+    },
+    {
+      "id": "reseaux-sociaux",
+      "status": "disabled",
+      "items_found": 0,
+      "detail": "URL des comptes officiels et accès de collecte à fournir."
+    }
+  ]
 }
